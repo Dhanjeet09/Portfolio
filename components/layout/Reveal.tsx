@@ -108,36 +108,3 @@ export default function Reveal({
     </motion.div>
   );
 }
-
-/**
- * Motion child item for use inside a stagger parent.
- */
-export function RevealItem({
-  children,
-  className = "",
-  variant = "up",
-}: Omit<RevealProps, "delay" | "stagger">) {
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  const { hidden, visible } = variantMap[variant];
-
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden,
-        visible: { ...visible, transition: { duration: 0.4, ease: "easeOut" } },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
