@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dhanjeet.dev/sitemap.xml

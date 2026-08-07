@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — "Premium Editorial Developer Portfolio"
+   Light: off-white base, lavender-tinted surfaces, navy ink, blue accent.
+   ========================================================================== */
+@theme {
+  /* Brand */
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8; /* hover / pressed variant */
+  --color-primary-container: #dbe7ff; /* tinted pill + surfaces */
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #1e3a8a;
+  --color-primary-fixed: #dbe7ff;
+  --color-on-primary-fixed: #17356e;
+  --color-primary-fixed-dim: #a8c1ff;
+  --color-secondary: #5b6478;
+  --color-secondary-container: #e8ecf5;
+  --color-on-secondary: #ffffff;
+  --color-secondary-fixed: #e8ecf5;
+  --color-secondary-fixed-dim: #cdd5e6;
+  --color-tertiary: #0e7490;
+  --color-tertiary-container: #155e75;
+  --color-on-tertiary: #ffffff;
+
+  /* Surfaces */
+  --color-background: #f7f8fd;
+  --color-surface: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f3fb;
+  --color-surface-container: #eaedf8;
+  --color-surface-container-highest: #e0e4f2;
+  --color-surface-bright: #f7f8fd;
+  --color-surface-dim: #dfe3f0;
+  --color-surface-variant: #e4e8f4;
+
+  /* Text */
+  --color-on-background: #0f172a;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #556078;
+
+  /* Inverse / dark surfaces */
+  --color-inverse-surface: #1e293b;
+  --color-inverse-on-surface: #eef2fb;
+  --color-inverse-primary: #93b4ff;
+
+  /* Lines */
+  --color-outline: #93a0b8;
+  --color-outline-variant: #dde2ec;
+  --color-surface-tint: #2563eb;
+
+  /* Error */
+  --color-error: #dc2626;
+  --color-error-container: #fee2e2;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #991b1b;
+
+  /* Radii — small controls 8px / cards 16px / hero panels 20px */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+
+  /* Elevation system — soft, restrained shadows */
+  --shadow-elevation-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-elevation-2: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-elevation-3: 0 12px 32px rgba(15, 23, 42, 0.08);
+
+  /* Secondary accent */
+  --color-accent: #d97706;
+  --color-accent-container: #fef3c7;
+  --color-on-accent: #ffffff;
+
+  /* Type scale — Inter for everything, JetBrains Mono for labels/code */
+  --text-headline-xl: 44px;
+  --text-headline-xl--line-height: 52px;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-xl--font-weight: 700;
+  --text-headline-hero: 58px;
+  --text-headline-hero--line-height: 66px;
+  --text-headline-hero--letter-spacing: -0.03em;
+  --text-headline-hero--font-weight: 700;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 29px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-code-sm: 13px;
+  --text-code-sm--line-height: 20px;
+  --text-code-sm--font-weight: 400;
+  --text-label-caps: 11px;
+  --text-label-caps--line-height: 16px;
+  --text-label-caps--font-weight: 600;
+}
+
+/* Font families wired to next/font variables set on <html>. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  --font-headline-xl: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-headline-lg: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-headline-md: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body-lg: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body-md: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-label-caps: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-code-sm: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+:root {
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --timeline-end: #dde2ec;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep anchor targets clear of the fixed header (64px). */
+[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: var(--color-on-background);
+}
+
+/* Accessible focus ring (keyboard only). */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Utility decorations
+   ========================================================================== */
+
+/* Faint blueprint grid that fades at the edges — used in hero + project visuals */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 100%);
+}
+
+/* Experience timeline gradient — fades from primary to a neutral hairline. */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--color-primary) 0%, var(--timeline-end) 100%);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* ==========================================================================
+    Dark theme — full token override (set via data-theme on <html>)
+    ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --color-primary: #93b4ff;
+  --color-primary-dark: #a8c1ff;
+  --color-primary-container: #1f2f55;
+  --color-on-primary: #0a1e45;
+  --color-on-primary-container: #cfe0ff;
+  --color-primary-fixed: #1f2f55;
+  --color-on-primary-fixed: #dbe7ff;
+  --color-primary-fixed-dim: #3a4a75;
+  --color-secondary: #b0b8d1;
+  --color-secondary-container: #2a3552;
+  --color-on-secondary: #ffffff;
+  --color-secondary-fixed: #2a3552;
+  --color-secondary-fixed-dim: #3d4a66;
+  --color-tertiary: #8fd2e0;
+  --color-tertiary-container: #005e6e;
+  --color-on-tertiary: #ffffff;
+
+  /* Surfaces */
+  --color-background: #0b1220;
+  --color-surface: #0e1626;
+  --color-surface-container-lowest: #090f1b;
+  --color-surface-container-low: #111a2c;
+  --color-surface-container: #16213a;
+  --color-surface-container-highest: #1c2a47;
+  --color-surface-bright: #1a2440;
+  --color-surface-dim: #0d1526;
+  --color-surface-variant: #1c2a47;
+
+  /* Text */
+  --color-on-background: #e6ecf7;
+  --color-on-surface: #e6ecf7;
+  --color-on-surface-variant: #a3b1c7;
+
+  /* Inverse / dark surfaces */
+  --color-inverse-surface: #e6ecf7;
+  --color-inverse-on-surface: #1a2440;
+  --color-inverse-primary: #1d4ed8;
+
+  /* Lines */
+  --color-outline: #8d99b3;
+  --color-outline-variant: #3d4a63;
+  --color-surface-tint: #93b4ff;
+
+  /* Error */
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error: #690005;
+  --color-on-error-container: #ffdad6;
+
+  /* Elevation */
+  --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-elevation-3: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* Accent */
+  --color-accent: #fbbf24;
+  --color-accent-container: #7c4a03;
+  --color-on-accent: #ffffff;
+
+  /* Runtime decoration vars */
+  --grid-line: rgba(230, 236, 247, 0.07);
+  --timeline-end: #2a3552;
+}
+
+/* ==========================================================================
+    Modern touches — button shine
+    ========================================================================== */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -150%;
+  width: 60%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .btn-shine::after {
+  background: linear-gradient(90deg, transparent, rgba(147, 180, 255, 0.45), transparent);
+}
+
+.btn-shine:hover::after {
+  animation: shine 0.9s ease forwards;
+}
+
+@keyframes shine {
+  to { left: 150%; }
+}
+
+/* ==========================================================================
+    Micro-interactions
+    ========================================================================== */
+
+/* Blinking caret for the hero code-editor typing animation */
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  background-color: currentColor;
+  animation: caret-blink 1s step-end infinite;
+}
+
+/* Subtle enter animation when switching Skills tab panels */
+@keyframes fade-slide-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tab-panel-enter {
+  animation: fade-slide-in 0.35s ease-out both;
+}
+
+/* ==========================================================================
+    Reduced motion — kill animations, preserve transitions
+    ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+    Performance hints
+    ========================================================================== */
+[data-reveal] {
+  will-change: opacity, transform;
+}
+
+.animate-pulse {
+  will-change: opacity;
+}
